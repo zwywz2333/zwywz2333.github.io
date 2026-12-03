@@ -73,13 +73,6 @@
     "role": "脚本梳理 / AI 视频生成 / 剪辑",
     "card_asset": "05",
     "directory_caption": "「全民参保，浙里同行」系列 AI 短片",
-    "video": {
-      "src": "assets/videos/zhejiang-episode-05.mp4",
-      "poster_page": 28,
-      "episode": "EPISODE 05",
-      "title": "前往子女生活的城市",
-      "description": "播放「全民参保，浙里同行」系列第 05 集完整短片；页面继续呈现脚本、分镜、角色场景与 AI 制作过程。"
-    },
     "chapters": [
       {
         "title": "项目背景与传播挑战",

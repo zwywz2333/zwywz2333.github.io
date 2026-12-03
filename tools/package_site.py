@@ -10,7 +10,7 @@ parser.add_argument('--output', type=Path, default=ROOT.parent/'orbital-archive-
 args = parser.parse_args()
 files = [ROOT/name for name in ['index.html','home.html','profile.html','contact.html','project.html',
     'archive.css','archive-v3.css','archive-v4.css','archive-v7.css','archive-v8.css','archive-v9.css','archive-v10.css','archive-v11.css','archive.js','.nojekyll','README.md','assets/mark.svg','assets/resume.pdf','assets/wechat-qr-source.png']]
-for folder in ['data','tools','assets/source-png','assets/layers','assets/videos','assets/archive']:
+for folder in ['data','tools','assets/source-png','assets/layers','assets/archive']:
     files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
 projects = json.loads((ROOT/'data/projects.json').read_text(encoding='utf-8'))
 files.extend(ROOT/'projects'/f'{project["id"]}.html' for project in projects)
