@@ -1,0 +1,14 @@
+/* V10: a restrained native video player for the Zhejiang health-insurance case. */
+.project-page[data-project=zhejiang]{--project-bg:#fff1dc;--project-ink:#493318;--project-accent:#d77720;--project-rule:#9c5a262f;--project-hero:#f1b05d}
+.feature-film{display:grid;grid-template-columns:minmax(220px,.62fr) minmax(0,1.38fr);gap:clamp(22px,4vw,64px);align-items:end;width:100%;max-width:1460px;margin:clamp(30px,3vw,48px) auto 0;padding:clamp(18px,2.3vw,34px);border:1px solid var(--project-rule);background:#fff9eea8;color:var(--project-ink)}
+.feature-film-copy{max-width:390px;padding:0 0 5px}
+.feature-film-copy .mono{font-size:11px;letter-spacing:.08em;color:var(--project-accent)}
+.feature-film-copy h3{margin:14px 0 12px;font-size:clamp(25px,3vw,42px);line-height:1.2}
+.feature-film-copy>p:not(.mono){margin:0;color:var(--project-ink);font-size:14px;line-height:1.8;opacity:.82}
+.film-series{display:inline-block;margin-top:20px;padding:7px 10px;border:1px solid var(--project-rule);color:var(--project-accent);font:700 11px var(--sans)}
+.feature-film-player{min-width:0;margin:0}
+.feature-film-player video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#211e22;border:1px solid #49331822}
+.feature-film-player figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;color:var(--project-ink);font:11px/1.5 var(--sans);opacity:.78}
+.feature-film-player figcaption a{color:var(--project-accent);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:760px){.feature-film{grid-template-columns:1fr;gap:20px;padding:18px}.feature-film-copy{max-width:none}.feature-film-copy h3{font-size:27px}.feature-film-copy>p:not(.mono){font-size:14px}.film-series{margin-top:13px}}
+@media(prefers-reduced-motion:reduce){.feature-film-player video{scroll-behavior:auto}}

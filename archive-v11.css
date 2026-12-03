@@ -1,0 +1,11 @@
+/* V11: the index keeps five projects legible in the existing archive-card system. */
+@media(min-width:761px){
+  .directory-stage{width:min(1640px,96vw)}
+  .directory-cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(11px,1.9vw,30px)}
+  .directory-card:nth-child(5){--card-index:4;--rest-offset:-7px;--rest-lean:2.2deg}
+  .directory-card .card-foot{gap:7px;padding-inline:1%}
+  .directory-card .card-caption{font-size:clamp(10px,.72vw,13px);line-height:1.4}
+}
+@media(max-width:760px){
+  .directory-card:nth-child(5){--card-index:4;--rest-offset:10px;--rest-lean:1deg}
+}

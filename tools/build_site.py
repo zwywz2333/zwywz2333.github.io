@@ -7,19 +7,23 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = json.loads((ROOT / 'data/projects.json').read_text(encoding='utf-8'))
 SOURCE_IMAGES = json.loads((ROOT / 'data/source-images.json').read_text(encoding='utf-8-sig'))
 EXTRA = [
-    ('#aec4e1', 'SYSTEMS / PRODUCT', '设计秩序的建立', '01 / DESIGN SYSTEM', [
-        ('差异从哪里来？', '从页面样本中的平台、主题和状态差异，追踪资产难以复用的原因。', 1),
-        ('系统如何组织？', '将基础规则、页面模式与通用组件联系起来，保留成熟产品的使用语境。', 5),
-        ('规则如何被使用？', '沿 AI 工作流和设计验证，查看设计资产如何成为可调用的依据。', 6)]),
-    ('#c0ba91', 'CULTURE / EXPERIENCE', '在行走中发现文化', '02 / FIELD RESEARCH', [
+    ('#aec4e1', 'PRODUCT / DESIGN SYSTEM', '让长期迭代的产品更清晰', '01 / PRODUCT DESIGN', [
+        ('产品问题从哪里开始？', '从运动功能与页面样本理解产品的使用情境和设计任务。', 0),
+        ('体验如何落到界面？', '沿 Intervals 功能和 Google Play 展示页，查看两种不同触点的设计过程。', 1),
+        ('系统如何支持迭代？', '从 Pacer UI Kit 的基础规范、页面模式和组件组织方式展开。', 3)]),
+    ('#e8a247', 'PUBLIC SERVICE / AI FILM', '让医保政策走进生活情境', '02 / AI VIDEO', [
+        ('政策怎样变成故事？', '沿政策信息、受众与脚本拆解，找到短片要讲清楚的生活问题。', 1),
+        ('画面如何保持连贯？', '从分镜到人物、场景设定，追踪系列短片的视觉组织。', 3),
+        ('AI 如何进入制作？', '查看生成素材、剪辑与成片复盘之间的工作流程。', 5)]),
+    ('#c0ba91', 'CULTURE / EXPERIENCE', '在行走中发现文化', '03 / FIELD RESEARCH', [
         ('谁在探索？', '从不同用户的探索动机出发，理解亲子、年轻人与文化爱好者的需求。', 2),
         ('线索如何连接？', '查看线下打卡、AR 互动与卡牌收集如何构成服务路径。', 4),
         ('地图如何讲故事？', '沿地图、文化地点与卡牌属性，阅读场域如何转化为交互内容。', 7)]),
-    ('#a6d0c8', 'SERVICE / WELLBEING', '把日常还给松弛', '03 / SERVICE DESIGN', [
+    ('#a6d0c8', 'SERVICE / WELLBEING', '把日常还给松弛', '04 / SERVICE DESIGN', [
         ('压力发生在哪里？', '从需求聚类中定位效率、隐私和设施体验的主要问题。', 2),
         ('情绪如何变化？', '跟随洗澡前、中、后的行为与情绪，找到服务的设计机会。', 3),
         ('体验如何闭环？', '从进行中的引导到订单与反馈，查看一次服务如何完整结束。', 5)]),
-    ('#c8b7cd', 'CHARACTER / ILLUSTRATION', '想象的两种尺度', '04 / VISUAL STUDIES', [
+    ('#c8b7cd', 'CHARACTER / ILLUSTRATION', '想象的两种尺度', '05 / VISUAL STUDIES', [
         ('角色如何成立？', '在角色设定、比例和材质之间，寻找形象与性格的联系。', 0),
         ('形象如何延展？', '从角色场景与周边应用，观察同一个视觉设定如何进入不同媒介。', 0),
         ('自然如何被描绘？', '在自然史主题插画中，观察标本、植物与宇宙线索的视觉组织。', 1)])
@@ -27,17 +31,17 @@ EXTRA = [
 for f, extra in zip(FILES, EXTRA):
     f['accent'], f['category'], f['tagline'], f['index_label'], f['clues'] = extra
 
-def img(page, base='', **attrs):
+def img(page, base='', source_override=None, **attrs):
     attr=' '.join(f'{k.replace("_", "-")}="{e(str(v))}"' for k,v in attrs.items())
-    source=SOURCE_IMAGES.get(str(page), f'assets/full/slide-{page:02d}.jpg')
-    width=1920 if str(page) in SOURCE_IMAGES else 2560
+    source=source_override or SOURCE_IMAGES.get(str(page), f'assets/full/slide-{page:02d}.jpg')
+    width=1920 if source_override or str(page) in SOURCE_IMAGES else 2560
     return f'<img src="{base}{source}" width="{width}" height="{width*9//16}" alt="作品集第 {page:02d} 页" {attr}>'
 
-def plate(page, base='', title='', cls='', eager=False):
-    source=SOURCE_IMAGES.get(str(page), f'assets/full/slide-{page:02d}.jpg')
+def plate(page, base='', title='', cls='', eager=False, source_override=None):
+    source=source_override or SOURCE_IMAGES.get(str(page), f'assets/full/slide-{page:02d}.jpg')
     return f'''<figure class="plate {cls}" data-reveal data-depth="{(page%3+1)*3}">
       <a class="image-open" href="{base}{source}" data-page="{page}" data-title="{e(title)}" aria-label="放大查看：{e(title)}，第 {page} 页">
-      {img(page,base,loading='eager' if eager else 'lazy',decoding='async')}<span class="inspect">＋ 放大查看</span></a>
+      {img(page,base,source_override=source_override,loading='eager' if eager else 'lazy',decoding='async')}<span class="inspect">＋ 放大查看</span></a>
       <figcaption><span>FIG. {page:02d} / {e(title)}</span><span>原始档案 · {page:02d}</span></figcaption></figure>'''
 
 LOGO='<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="12"/><ellipse cx="22" cy="22" rx="21" ry="7" transform="rotate(-40 22 22)"/><path d="M22 1v9m0 24v9M1 22h9m24 0h9"/><circle cx="22" cy="22" r="2" fill="currentColor"/></svg>'
@@ -48,7 +52,7 @@ def header(base='', current=''):
         back = '<button class="contact-back" type="button" data-return-previous>← 返回上一页</button>'
     return f'''<header class="site-header"><div class="header-left"><a class="brand" href="{base}home.html" aria-label="ZHANGWENYAN，返回作品目录"><span>ZHANGWENYAN</span></a>{back}</div>
       <span class="header-status">PORTFOLIO / 2026</span>
-      <nav aria-label="主导航"><a href="{base}home.html" {'aria-current="page"' if current=='home' else ''}>作品索引 <sup>04</sup></a><a href="{base}profile.html" {'aria-current="page"' if current=='profile' else ''}>关于我</a><a href="{base}contact.html" {'aria-current="page"' if current=='contact' else ''}>建立联系</a><button class="menu-trigger" aria-label="打开全站导航" aria-expanded="false" aria-controls="site-menu">MENU <span>＋</span></button></nav></header>'''
+      <nav aria-label="主导航"><a href="{base}home.html" {'aria-current="page"' if current=='home' else ''}>作品索引 <sup>{len(FILES):02d}</sup></a><a href="{base}profile.html" {'aria-current="page"' if current=='profile' else ''}>关于我</a><a href="{base}contact.html" {'aria-current="page"' if current=='contact' else ''}>建立联系</a><button class="menu-trigger" aria-label="打开全站导航" aria-expanded="false" aria-controls="site-menu">MENU <span>＋</span></button></nav></header>'''
 
 def utilities(base=''):
     links=''.join(f'<a class="menu-link menu-link-{f["id"]}" href="{base}projects/{f["id"]}.html"><small>{f["code"]}</small><span>{e(f["title"])}</span><b>↗</b></a>' for f in FILES)
@@ -59,17 +63,18 @@ def footer(base=''):
     return f'''<footer class="site-footer"><span>张文砚 / ZHANG WENYAN</span><span>DESIGN IS AN ONGOING EXPLORATION.</span><a href="{base}contact.html">建立联系 ↗</a></footer>'''
 
 def document(title, content, base='', body=''):
-    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171336"><meta name="description" content="张文砚的个人设计作品集，包含 Pacer UI Kit、开化寻踪、Shower Enjoyment 和个人视觉实践。"><title>{e(title)} — 张文砚</title><link rel="icon" href="{base}assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="{base}archive.css?v=19"><link rel="stylesheet" href="{base}archive-v3.css?v=19"><link rel="stylesheet" href="{base}archive-v4.css?v=19"><link rel="stylesheet" href="{base}archive-v7.css?v=19"><link rel="stylesheet" href="{base}archive-v8.css?v=19"><link rel="stylesheet" href="{base}archive-v9.css?v=19"><script src="{base}archive.js?v=19" defer></script></head><body {body} data-base="{base}"><a class="skip-link" href="#main">跳到主要内容</a>{content}</body></html>'''
+    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171336"><meta name="description" content="张文砚的个人设计作品集，包含 Pacer 产品设计、浙江医保 AI 宣传短片、开化寻踪、Shower Enjoyment 和个人视觉实践。"><title>{e(title)} — 张文砚</title><link rel="icon" href="{base}assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="{base}archive.css?v=21"><link rel="stylesheet" href="{base}archive-v3.css?v=21"><link rel="stylesheet" href="{base}archive-v4.css?v=21"><link rel="stylesheet" href="{base}archive-v7.css?v=21"><link rel="stylesheet" href="{base}archive-v8.css?v=21"><link rel="stylesheet" href="{base}archive-v9.css?v=21"><link rel="stylesheet" href="{base}archive-v10.css?v=21"><link rel="stylesheet" href="{base}archive-v11.css?v=21"><script src="{base}archive.js?v=21" defer></script></head><body {body} data-base="{base}"><a class="skip-link" href="#main">跳到主要内容</a>{content}</body></html>'''
 
 ORBIT='''<svg class="orbit-map" viewBox="0 0 640 400" aria-hidden="true"><defs><radialGradient id="sphere"><stop offset="0" stop-color="#8c987e" stop-opacity=".11"/><stop offset="1" stop-color="#8c987e" stop-opacity="0"/></radialGradient></defs><circle cx="320" cy="200" r="140" fill="url(#sphere)" stroke="none"/><ellipse cx="320" cy="200" rx="285" ry="84" transform="rotate(-24 320 200)"/><ellipse cx="320" cy="200" rx="180" ry="135" transform="rotate(24 320 200)"/><circle cx="320" cy="200" r="104"/><path d="M320 20v360M40 200h560" class="dashed"/><path d="M307 200h26m-13-13v26" class="cross"/><circle cx="504" cy="114" r="5" class="satellite"/><circle cx="165" cy="249" r="3" class="satellite"/><text x="344" y="190">ORIGIN / 001</text><text x="510" y="101">SIGNAL RECEIVED</text><text x="80" y="320">RECORDING IDEAS IN ORBIT</text></svg>'''
 
 def build_home():
     cards=[]
-    captions=['Pacer 产品组件库的设计与搭建','AR 卡牌叙事国家公园沉浸式服务体验设计','解压为中心的校园公共浴室服务体验设计','其他个人练习']
     for i,f in enumerate(FILES):
         n=i+1
-        cards.append(f'''<a class="directory-hotspot directory-card hotspot-{n}" id="file-{f['id']}" href="projects/{f['id']}.html" data-card="{f['id']}" data-caption="{e(f['title'])}" aria-label="打开项目：{e(f['title'])}"><span class="card-visual"><span class="card-underlay" aria-hidden="true"><img class="card-underlay-texture" src="assets/layers/directorycard-orbit-bg.png" alt="" loading="eager"><img class="card-underlay-moon" src="assets/layers/directorycard-orbit-moon.png" alt="" loading="eager"></span><img class="directory-cover" src="assets/layers/directorycard-cover-{n:02d}.png" alt="" loading="eager" decoding="async"><img class="directory-text" src="assets/layers/directorycard-text-{n:02d}.png" alt="" loading="eager" decoding="async"></span><span class="card-foot"><span class="card-caption">{e(captions[i])}</span><strong>{n:02d}<i></i></strong></span></a>''')
-    content=header(current='home')+f'''<main id="main" class="directory-main"><div class="directory-atmosphere" aria-hidden="true"><img class="directory-orbit-moon orbit-moon-a" src="assets/layers/directorycard-orbit-moon.png" alt=""><img class="directory-orbit-moon orbit-moon-b" src="assets/layers/directorycard-orbit-moon.png" alt=""><img class="directory-orbit-bg" src="assets/layers/directorycard-orbit-bg.png" alt=""><svg viewBox="0 0 1600 900" preserveAspectRatio="none"><path d="M-120 235 C300 -90 320 970 820 600 S1190 -40 1720 450"/><path d="M-80 520 H1680"/></svg></div><div class="directory-stage"><div class="directory-cards">{''.join(cards)}</div></div><div class="directory-bottom"><span>CONTENTS / 01—04</span><a href="profile.html">关于张文砚 ↗</a></div></main>'''+utilities()
+        asset=f.get('card_asset', f'{n:02d}')
+        caption=f.get('directory_caption', f['short'])
+        cards.append(f'''<a class="directory-hotspot directory-card hotspot-{n}" id="file-{f['id']}" href="projects/{f['id']}.html" data-card="{f['id']}" data-caption="{e(f['title'])}" aria-label="打开项目：{e(f['title'])}"><span class="card-visual"><span class="card-underlay" aria-hidden="true"><img class="card-underlay-texture" src="assets/layers/directorycard-orbit-bg.png" alt="" loading="eager"><img class="card-underlay-moon" src="assets/layers/directorycard-orbit-moon.png" alt="" loading="eager"></span><img class="directory-cover" src="assets/layers/directorycard-cover-{asset}.png" alt="" loading="eager" decoding="async"><img class="directory-text" src="assets/layers/directorycard-text-{asset}.png" alt="" loading="eager" decoding="async"></span><span class="card-foot"><span class="card-caption">{e(caption)}</span><strong>{n:02d}<i></i></strong></span></a>''')
+    content=header(current='home')+f'''<main id="main" class="directory-main"><div class="directory-atmosphere" aria-hidden="true"><img class="directory-orbit-moon orbit-moon-a" src="assets/layers/directorycard-orbit-moon.png" alt=""><img class="directory-orbit-moon orbit-moon-b" src="assets/layers/directorycard-orbit-moon.png" alt=""><img class="directory-orbit-bg" src="assets/layers/directorycard-orbit-bg.png" alt=""><svg viewBox="0 0 1600 900" preserveAspectRatio="none"><path d="M-120 235 C300 -90 320 970 820 600 S1190 -40 1720 450"/><path d="M-80 520 H1680"/></svg></div><div class="directory-stage"><div class="directory-cards">{''.join(cards)}</div></div><div class="directory-bottom"><span>CONTENTS / 01—{len(FILES):02d}</span><a href="profile.html">关于张文砚 ↗</a></div></main>'''+utilities()
     (ROOT/'home.html').write_text(document('作品索引 / ORBITAL ARCHIVE',content,body='class="home-page"'),encoding='utf-8')
 
 def build_project(f, i):
@@ -77,12 +82,19 @@ def build_project(f, i):
     menu=''.join(f'<a href="#chapter-{j}" data-chapter-link="{j}"><small>{j+1:02d}</small><span>{e(c["title"])}</span><i></i></a>' for j,c in enumerate(f['chapters']))
     chapters=[]
     for j,c in enumerate(f['chapters']):
-        pages=''.join(plate(p,base,c['title'],f'frame-{k}',False) for k,p in enumerate(c['pages']))
+        pages=''.join(plate(p,base,c['title'],f'frame-{k}',False,f.get('image_sources',{}).get(str(p))) for k,p in enumerate(c['pages']))
         chapters.append(f'''<section class="chapter" id="chapter-{j}" data-chapter="{j}"><header class="chapter-title" data-reveal><span class="chapter-number">{j+1:02d}</span><div><p class="mono">P.{c['pages'][0]:02d}—{c['pages'][-1]:02d}</p><h2>{e(c['title'])}</h2><p>{e(c['note'])}</p></div><span class="chapter-cross" aria-hidden="true">+</span></header><div class="image-sequence" tabindex="0" aria-label="{e(c['title'])}：左右滚动或使用下方按钮翻页">{pages}</div><div class="slide-controls"><span class="slide-current">01</span><span class="slide-track"><i></i></span><span class="slide-total">{len(c['pages']):02d}</span><button data-slide-prev aria-label="上一页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M25 16H7m0 0 8-8m-8 8 8 8"/><circle cx="25" cy="16" r="1"/></svg></button><button data-slide-next aria-label="下一页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 16h18m0 0-8-8m8 8-8 8"/><circle cx="7" cy="16" r="1"/></svg></button></div></section>''')
     cluebuttons=''.join(f'<button data-clue="{j}" aria-expanded="false" aria-controls="clue-panel"><small>{j+1:02d}</small>{e(cl[0])}<span>＋</span></button>' for j,cl in enumerate(f['clues']))
-    prev,nextf=FILES[(i-1)%4],FILES[(i+1)%4]
+    prev,nextf=FILES[(i-1)%len(FILES)],FILES[(i+1)%len(FILES)]
     summary=project_summary(f)
-    content=header(base)+f'''<main id="main"><section class="project-intro" style="--file-color:{f['accent']}"><div class="project-heading"><a href="../home.html#file-{f['id']}" class="back-link">← 返回目录</a><div class="project-title-row"><div><h1>{e(f['title'])}</h1></div><span class="project-serial">{i+1:02d}</span></div></div><div class="project-hero-grid"><div class="project-brief"><h2>{e(f['tagline'])}</h2><p>{e(f['short'])}</p><a class="begin-reading" href="#chapter-0">开始阅读 <span>↓</span></a></div><div class="project-cover" style="view-transition-name:cover-{f['id']}">{plate(f['cover'],base,'项目封面','cover-plate',True)}</div></div>{summary}<div class="clue-desk"><div class="clue-label"><h3>设计线索</h3><small id="clue-progress">0 / 3 已探索</small></div><div class="clue-actions">{cluebuttons}</div><div id="clue-panel" class="clue-panel" hidden><p></p><a href="#chapter-0">定位证据 ↗</a></div></div></section><div class="reading-area"><div class="reading-top mono"><span>{e(f['title'])} / {f['code']}</span><span class="reading-percent">00%</span></div><div class="reading-layout"><aside class="chapter-nav"><nav aria-label="项目章节">{menu}</nav></aside><article class="project-article">{''.join(chapters)}</article></div></div><section class="end-record"><h2>继续阅读</h2><a class="next-project" href="{nextf['id']}.html"><span class="next-art">{img(nextf['cover'],base,loading='lazy')}</span><span><small class="mono">NEXT / {nextf['code']}</small><strong>{e(nextf['title'])}</strong></span><b>↗</b></a><div class="end-links"><a href="{prev['id']}.html">← {e(prev['title'])}</a><a href="../home.html#file-{f['id']}">全部项目 ＋</a></div></section></main>'''+footer(base)+utilities(base)+f'<script type="application/json" id="clue-data">{json.dumps(f["clues"],ensure_ascii=False)}</script>'
+    video_html=''
+    if f.get('video'):
+        video=f['video']
+        poster=SOURCE_IMAGES.get(str(video['poster_page']), f'assets/full/slide-{video["poster_page"]:02d}.jpg')
+        video_html=f'''<section class="feature-film" aria-labelledby="feature-film-title"><div class="feature-film-copy"><p class="mono">MOTION SAMPLE / {e(video['episode'])}</p><h3 id="feature-film-title">{e(video['title'])}</h3><p>{e(video['description'])}</p><span class="film-series">系列成片 / 10 条</span></div><figure class="feature-film-player"><video controls playsinline preload="none" poster="{base}{poster}" aria-label="{e(video['title'])}"><source src="{base}{video['src']}" type="video/mp4">当前浏览器暂不支持视频播放。</video><figcaption><span>完整短片 · 点击播放</span><a href="{base}{video['src']}" download>下载视频 ↗</a></figcaption></figure></section>'''
+    cover_source=f.get('image_sources',{}).get(str(f['cover']))
+    next_cover_source=nextf.get('image_sources',{}).get(str(nextf['cover']))
+    content=header(base)+f'''<main id="main"><section class="project-intro" style="--file-color:{f['accent']}"><div class="project-heading"><a href="../home.html#file-{f['id']}" class="back-link">← 返回目录</a><div class="project-title-row"><div><h1>{e(f['title'])}</h1></div><span class="project-serial">{i+1:02d}</span></div></div><div class="project-hero-grid"><div class="project-brief"><h2>{e(f['tagline'])}</h2><p>{e(f['short'])}</p><a class="begin-reading" href="#chapter-0">开始阅读 <span>↓</span></a></div><div class="project-cover" style="view-transition-name:cover-{f['id']}">{plate(f['cover'],base,'项目封面','cover-plate',True,cover_source)}</div></div>{summary}{video_html}<div class="clue-desk"><div class="clue-label"><h3>设计线索</h3><small id="clue-progress">0 / 3 已探索</small></div><div class="clue-actions">{cluebuttons}</div><div id="clue-panel" class="clue-panel" hidden><p></p><a href="#chapter-0">定位证据 ↗</a></div></div></section><div class="reading-area"><div class="reading-top mono"><span>{e(f['title'])} / {f['code']}</span><span class="reading-percent">00%</span></div><div class="reading-layout"><aside class="chapter-nav"><nav aria-label="项目章节">{menu}</nav></aside><article class="project-article">{''.join(chapters)}</article></div></div><section class="end-record"><h2>继续阅读</h2><a class="next-project" href="{nextf['id']}.html"><span class="next-art">{img(nextf['cover'],base,next_cover_source,loading='lazy')}</span><span><small class="mono">NEXT / {nextf['code']}</small><strong>{e(nextf['title'])}</strong></span><b>↗</b></a><div class="end-links"><a href="{prev['id']}.html">← {e(prev['title'])}</a><a href="../home.html#file-{f['id']}">全部项目 ＋</a></div></section></main>'''+footer(base)+utilities(base)+f'<script type="application/json" id="clue-data">{json.dumps(f["clues"],ensure_ascii=False)}</script>'
     (ROOT/'projects'/f'{f["id"]}.html').write_text(document(f['title'],content,base,f'class="project-page" data-project="{f["id"]}"'),encoding='utf-8')
 
 RESUME_ICON='''<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h17l8 8v30H12z"/><path d="M29 5v9h8M17 21h15M17 28h15M17 35h10"/><circle cx="8" cy="32" r="2"/></svg>'''
@@ -90,9 +102,9 @@ CONTACT_ICON='''<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 17V7h10M
 
 WORK = [
     ('2026.04—07', 'UI 设计实习生', '北京百泰科技有限公司', [
-        '参与 Pacer 的 UI/UX 设计与迭代。',
-        '整理组件库、搭建页面组件与规范，并验证 AI 生成设计流程。',
-        '参与目标设定、Streak 打卡、AE 动效及商店概览设计。']),
+        '参与 Pacer 产品体验与设计系统相关工作，内容包括 Intervals、Google Play 展示页和 Pacer UI Kit。',
+        '参与需求与旧流程梳理、交互方案、展示页方案，以及组件库结构和规范搭建。',
+        '整理页面模式、通用组件与基础规范，并参与动效和设计验证。']),
     ('2025.12—2026.01', '短片制作', '浙江医保「全民参保，浙里同行」系列 AI 宣传短片', [
         '与甲方对接，梳理需求并优化文字脚本。',
         '使用 AI 生成视频素材，完成剪辑与成片。']),
@@ -102,7 +114,8 @@ WORK = [
 ]
 
 PROJECT_SUMMARIES = {
-    'pacer': ('参与 Pacer UI/UX 设计、组件库整理与设计规范搭建。', '按页面复杂度组织页面结构模板和深度组件，连接基础规范与通用组件。', '基础规范、页面模式与组件方案，并通过真实页面和 AI 生成流程验证。'),
+    'pacer': ('围绕 Intervals 功能、Google Play 展示页和 Pacer UI Kit 参与产品设计工作。', '把功能体验、应用商店呈现与可复用设计资产作为三条互相关联的工作线。', 'Intervals 交互方案、Google Play 展示页，以及基础规范、页面模式与组件结构。'),
+    'zhejiang': ('参与系列短片需求对接、脚本优化、AI 视频素材生成与剪辑成片。', '以具体人物和生活情境承接医保政策信息，再通过分镜、角色场景和生成流程组织表达。', '「全民参保，浙里同行」10 条系列短片；此页展示第 08 集完整成片及项目过程。'),
     'kaihua': ('体验策略、交互流程与视觉设计。', '以实体卡牌串联地图打卡、现场 AR 互动和后续分享。', '服务流程、地图任务、卡牌规则与 AR 拍摄界面。'),
     'shower': ('服务体验与产品界面设计。', '沿洗澡前、中、后的用户旅程，整合浴位状态、流程引导与反馈。', '状态查询、核心服务流程、订单及反馈等界面方案。'),
     'practice': ('角色设定、场景表达与主题插画。', '以角色叙事和自然史观察两条线处理比例、材质与画面信息。', '角色形象、场景与周边应用，以及自然史主题插画。')
@@ -175,8 +188,9 @@ build_contact()
 build_boot()
 (ROOT/'assets/mark.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="8" fill="#171c19"/><g fill="none" stroke="#d3d8b5" stroke-width="1.6"><circle cx="22" cy="22" r="11"/><ellipse cx="22" cy="22" rx="20" ry="6" transform="rotate(-40 22 22)"/></g></svg>',encoding='utf-8')
 (ROOT/'.nojekyll').touch()
-legacy='<main id="main"><p>正在定位档案…</p>'+''.join(f'<p><a href="projects/{f["id"]}.html">{f["title"]}</a></p>' for f in FILES)+'</main><script>const id=new URLSearchParams(location.search).get("id");if(["pacer","kaihua","shower","practice"].includes(id))location.replace("projects/"+id+".html"+location.hash);else location.replace("home.html");</script>'
+allowed_ids=json.dumps([f['id'] for f in FILES])
+legacy='<main id="main"><p>正在定位档案…</p>'+''.join(f'<p><a href="projects/{f["id"]}.html">{f["title"]}</a></p>' for f in FILES)+'</main>'+f'<script>const id=new URLSearchParams(location.search).get("id");if({allowed_ids}.includes(id))location.replace("projects/"+id+".html"+location.hash);else location.replace("home.html");</script>'
 (ROOT/'project.html').write_text(document('档案转接',legacy),encoding='utf-8')
-print('Built loading, index, profile, contact, 4 project pages, and legacy route.')
+print(f'Built loading, index, profile, contact, {len(FILES)} project pages, and legacy route.')
 
 

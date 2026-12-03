@@ -2,84 +2,132 @@
   {
     "id": "pacer",
     "code": "A / 01",
-    "title": "Pacer UI Kit",
-    "short": "让成熟产品的设计资产，重新可见、可用、可理解。",
-    "subtitle": "设计系统 / UI Kit / AI 辅助设计",
+    "title": "Pacer",
+    "short": "运动健康产品设计实习，覆盖 Intervals 功能、Google Play 展示页和 Pacer UI Kit。",
+    "subtitle": "产品体验 / 应用商店展示 / UI Kit",
     "cover": 4,
-    "focus": "DESIGN SYSTEM · UI KIT · AI-ASSISTED DESIGN",
+    "focus": "PRODUCT DESIGN · INTERVALS · GOOGLE PLAY · UI KIT",
     "period": "2026.04 — 2026.07",
-    "role": "UI/UX Designer",
+    "role": "UI/UX 设计实习生",
     "chapters": [
       {
-        "title": "项目背景",
+        "title": "项目背景与工作内容",
         "pages": [
           5
         ],
-        "note": "一款长期迭代、服务全球用户的健康管理产品；从产品规模与工作情境开始阅读。"
+        "note": "围绕 Pacer 运动健康产品，梳理产品规模、实习工作范围与三项主要设计任务。"
       },
       {
-        "title": "问题分析与页面样本盘点",
+        "title": "Intervals 功能设计",
         "pages": [
           6,
-          7
-        ],
-        "note": "从视觉不统一、资产难定位、规范难执行，追溯设计系统需要回应的问题。"
-      },
-      {
-        "title": "设计目标",
-        "pages": [
-          8
-        ],
-        "note": "Findable / Reusable / Understandable / Evolvable：分别对应设计师与 AI 的使用路径。"
-      },
-      {
-        "title": "关键判断",
-        "pages": [
-          9
-        ],
-        "note": "比较完全原子化与页面类型加通用组件的组织方式，确定更适合成熟产品的路线。"
-      },
-      {
-        "title": "系统搭建：基础规范、页面模式与组件",
-        "pages": [
+          7,
+          8,
+          9,
           10,
           11,
-          12
+          12,
+          13
         ],
-        "note": "从 Foundation 规则出发，依页面复杂度组织 Page Patterns 与通用组件，形成可复用的系统结构。"
+        "note": "从需求与旧流程出发，明确使用目标和优先级，再推演运动训练中的关键交互与页面方案。"
       },
       {
-        "title": "AI 工作流与设计验证",
+        "title": "Google Play 展示页",
         "pages": [
-          13,
-          14
-        ],
-        "note": "把资产、规范、生成与审核连成闭环；将真实需求样例用于检验系统。"
-      },
-      {
-        "title": "更多实习工作",
-        "pages": [
-          15
-        ],
-        "note": "从设计系统延伸到产品界面、交互动效与商店视觉设计。"
-      },
-      {
-        "title": "户外计步：配速规划与目标制定",
-        "pages": [
+          14,
+          15,
           16,
-          17,
+          17
+        ],
+        "note": "分析现有商店页面与同类产品的呈现方式，探索能够清楚传达 Pacer 产品价值的展示方案。"
+      },
+      {
+        "title": "Pacer UI Kit",
+        "pages": [
           18,
           19,
           20,
-          21
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
         ],
-        "note": "从训练计划选择到运动中引导，以信息出现的时机和层级组织体验。"
+        "note": "盘点现有设计资产与页面类型，组织基础规范、页面模式和通用组件，并通过实际使用场景检验结构。"
+      }
+    ],
+    "card_asset": "01",
+    "directory_caption": "Intervals · Google Play · UI Kit"
+  },
+  {
+    "id": "zhejiang",
+    "code": "A / 02",
+    "title": "浙江医保 AI 宣传短片",
+    "short": "「全民参保，浙里同行」系列 AI 短片，用人物情境解释医保政策与办事场景。",
+    "subtitle": "公共服务传播 / AI 视频 / 脚本与剪辑",
+    "cover": 28,
+    "focus": "PUBLIC SERVICE · AI VIDEO · STORYTELLING",
+    "period": "2025.12 — 2026.01",
+    "role": "脚本梳理 / AI 视频生成 / 剪辑",
+    "card_asset": "05",
+    "directory_caption": "「全民参保，浙里同行」系列 AI 短片",
+    "video": {
+      "src": "assets/videos/zhejiang-episode-08.mp4",
+      "poster_page": 28,
+      "episode": "EPISODE 08",
+      "title": "在他乡，看病也可直接结算",
+      "description": "从异地就医的生活情境切入，播放系列中的一条完整短片；页面继续呈现脚本、分镜、角色场景与 AI 制作过程。"
+    },
+    "chapters": [
+      {
+        "title": "项目背景与传播挑战",
+        "pages": [
+          29
+        ],
+        "note": "以「全民参保，浙里同行」为主题，面向公众梳理医保政策宣传的受众、目标与表达难点。"
+      },
+      {
+        "title": "脚本拆解与信息层级",
+        "pages": [
+          30
+        ],
+        "note": "提炼每条短片要传递的政策信息，把抽象内容转换为清晰的传播重点。"
+      },
+      {
+        "title": "分镜与叙事节奏",
+        "pages": [
+          31
+        ],
+        "note": "用人物行动和情境推进信息，让政策内容进入可理解的故事线。"
+      },
+      {
+        "title": "角色与场景视觉",
+        "pages": [
+          32
+        ],
+        "note": "建立人物、场景和画面风格，为系列短片提供统一的视觉表达。"
+      },
+      {
+        "title": "AI 视频生成与后期",
+        "pages": [
+          33
+        ],
+        "note": "展示从脚本和分镜到 AI 生成素材、剪辑整合的制作流程与判断。"
+      },
+      {
+        "title": "系列成片与复盘",
+        "pages": [
+          34
+        ],
+        "note": "回看系列短片的交付结果与表达效果，并记录后续制作中的改进方向。"
       }
     ]
   },
   {
     "id": "kaihua",
-    "code": "A / 02",
+    "code": "A / 03",
     "title": "开化寻踪",
     "short": "AR 卡牌叙事国家公园沉浸式服务体验设计。",
     "subtitle": "AR 卡牌叙事国家公园沉浸式服务体验设计",
@@ -156,46 +204,61 @@
         ],
         "note": "回到观光记忆、游览目标、文化传递与长期运营等体验问题。"
       }
-    ]
+    ],
+    "card_asset": "02",
+    "directory_caption": "AR 卡牌叙事的国家公园沉浸式服务体验设计",
+    "image_sources": {
+      "22": "assets/archive/kaihua/slide-22.png",
+      "23": "assets/archive/kaihua/slide-23.png",
+      "24": "assets/archive/kaihua/slide-24.png",
+      "25": "assets/archive/kaihua/slide-25.png",
+      "26": "assets/archive/kaihua/slide-26.png",
+      "27": "assets/archive/kaihua/slide-27.png",
+      "28": "assets/archive/kaihua/slide-28.png",
+      "29": "assets/archive/kaihua/slide-29.png",
+      "30": "assets/archive/kaihua/slide-30.png",
+      "31": "assets/archive/kaihua/slide-31.png",
+      "32": "assets/archive/kaihua/slide-32.png",
+      "33": "assets/archive/kaihua/slide-33.png",
+      "34": "assets/archive/kaihua/slide-34.png",
+      "35": "assets/archive/kaihua/slide-35.png",
+      "36": "assets/archive/kaihua/slide-36.png"
+    }
   },
   {
     "id": "shower",
-    "code": "A / 03",
+    "code": "A / 04",
     "title": "Shower Enjoyment",
     "short": "解压为中心的校园公共浴室服务体验设计。",
     "subtitle": "解压为中心的校园公共浴室服务体验设计",
-    "cover": 37,
+    "cover": 35,
     "focus": "SERVICE DESIGN · CAMPUS · UI/UX",
     "period": "PERSONAL PROJECT",
     "role": "服务体验 / 产品界面设计",
     "chapters": [
       {
-        "title": "项目背景",
+        "title": "项目背景与服务情境",
         "pages": [
-          38
+          36,
+          37
         ],
-        "note": "从高频刚需与天然解压场景出发，把洗澡从负担重构为可恢复的日常体验。"
+        "note": "从校园公共浴室的高频使用情境出发，识别服务体验中影响放松感和使用效率的问题。"
       },
       {
         "title": "用户画像",
         "pages": [
-          39
+          38
         ],
-        "note": "围绕解压主导、效率主导与留校工作等不同情境理解使用者。"
+        "note": "围绕解压、效率与留校生活等不同需要理解使用者。"
       },
       {
-        "title": "需求聚类",
+        "title": "需求与用户旅程",
         "pages": [
-          40
-        ],
-        "note": "将决策效率、设施稳定性、隐私体验与支付细节整理为主要问题组。"
-      },
-      {
-        "title": "用户旅程",
-        "pages": [
+          39,
+          40,
           41
         ],
-        "note": "沿洗澡前、中、后的行为、想法、情绪、痛点与机会点追踪完整过程。"
+        "note": "把需求聚类与洗澡前、中、后的行为和情绪联系起来，寻找服务设计机会。"
       },
       {
         "title": "界面概览与核心页面",
@@ -203,34 +266,38 @@
           42,
           43,
           44,
-          45
+          45,
+          46
         ],
-        "note": "从首页与数据详情，到浴位状态、空余预测和核心信息入口。"
+        "note": "呈现首页、数据详情、浴位状态与空余预测等关键服务入口。"
       },
       {
-        "title": "洗澡流程、订单与反馈",
+        "title": "服务流程、订单与反馈",
         "pages": [
-          46,
-          47
+          47,
+          48,
+          49
         ],
-        "note": "覆盖开阀、进行中、完成反馈、订单明细和意见收集。"
+        "note": "串联开始使用、服务进行中、结束反馈、订单明细与意见收集。"
       },
       {
         "title": "设计反思",
         "pages": [
-          48
+          50
         ],
-        "note": "回顾数据维度、情绪价值与调研深度，并记录后续迭代方向。"
+        "note": "回顾服务数据、情绪体验和调研深度，并记录后续迭代方向。"
       }
-    ]
+    ],
+    "card_asset": "03",
+    "directory_caption": "解压为中心的校园公共浴室服务体验设计"
   },
   {
     "id": "practice",
-    "code": "V / 04",
+    "code": "V / 05",
     "title": "Personal Practice",
     "short": "角色视觉与自然史插画：两种叙事尺度的个人实践。",
     "subtitle": "个人实践 / 角色视觉 / 主题插画",
-    "cover": 49,
+    "cover": 51,
     "focus": "CHARACTER DESIGN · ILLUSTRATION · VISUAL STORY",
     "period": "PERSONAL PRACTICE",
     "role": "角色设定 / 视觉表达",
@@ -238,25 +305,23 @@
       {
         "title": "Prydream：角色设定与形象",
         "pages": [
-          50,
-          51,
           52,
           53,
-          54,
-          55
+          54
         ],
-        "note": "从角色性格、造型比例与材质，到场景渲染、IP 视觉和周边应用。"
+        "note": "从角色设定、造型和材质发展到场景表现与视觉应用。"
       },
       {
         "title": "自然历史博物馆：主题插画",
         "pages": [
+          55,
           56,
-          57,
-          58,
-          59
+          57
         ],
-        "note": "从自然史灵感、骨骼标本、植物矿物与宇宙主题，发展为海报与展陈应用。"
+        "note": "围绕自然史素材与主题插画展开视觉表达和应用呈现。"
       }
-    ]
+    ],
+    "card_asset": "04",
+    "directory_caption": "角色视觉与自然史主题插画"
   }
 ]
