@@ -172,7 +172,7 @@ def build_boot():
         <span class="cover-moon-plane"><img class="cover-moon" src="assets/layers/cover-subject-moon.png" alt=""></span>
         <img class="cover-moon-rear" src="assets/layers/cover-orbit2.png" alt="">
         <img class="cover-layer cover-orbits" src="assets/layers/cover_orbit1.png" alt="">
-        <div class="cover-wordmark"><span class="cover-discipline">求职意向 ui/ux/产品设计</span></div>
+        <div class="cover-wordmark"><span class="cover-discipline">UI/UX / 产品设计</span></div>
         <img class="cover-layer cover-cats" src="assets/layers/cover-subject-cat.png" alt="">
       </div></div><div class="cover-identity"><strong>ZHANGWENYAN</strong><a href="tel:18792793260">18792793260</a></div>
       <div class="cover-startrail" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="none"><path d="M-120 620 C260 800 280 115 740 176 S1260 825 1690 230"/><path d="M-100 690 C340 510 530 950 860 720 S1260 90 1740 450"/><circle cx="740" cy="176" r="3"/><circle cx="860" cy="720" r="2"/></svg></div>

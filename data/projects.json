@@ -5,7 +5,7 @@
     "title": "Pacer",
     "short": "运动健康产品设计实习，覆盖 Intervals 功能、Google Play 展示页和 Pacer UI Kit。",
     "subtitle": "产品体验 / 应用商店展示 / UI Kit",
-    "cover": 4,
+    "cover": 5,
     "focus": "PRODUCT DESIGN · INTERVALS · GOOGLE PLAY · UI KIT",
     "period": "2026.04 — 2026.07",
     "role": "UI/UX 设计实习生",
@@ -13,7 +13,7 @@
       {
         "title": "项目背景与工作内容",
         "pages": [
-          5
+          4
         ],
         "note": "围绕 Pacer 运动健康产品，梳理产品规模、实习工作范围与三项主要设计任务。"
       },
@@ -74,11 +74,11 @@
     "card_asset": "05",
     "directory_caption": "「全民参保，浙里同行」系列 AI 短片",
     "video": {
-      "src": "assets/videos/zhejiang-episode-08.mp4",
+      "src": "assets/videos/zhejiang-episode-05.mp4",
       "poster_page": 28,
-      "episode": "EPISODE 08",
-      "title": "在他乡，看病也可直接结算",
-      "description": "从异地就医的生活情境切入，播放系列中的一条完整短片；页面继续呈现脚本、分镜、角色场景与 AI 制作过程。"
+      "episode": "EPISODE 05",
+      "title": "前往子女生活的城市",
+      "description": "播放「全民参保，浙里同行」系列第 05 集完整短片；页面继续呈现脚本、分镜、角色场景与 AI 制作过程。"
     },
     "chapters": [
       {
