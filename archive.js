@@ -268,6 +268,17 @@
     });
   }
 
+  const readingBars = ['.project-page .site-header', '.reading-top', '.chapter-nav'].map(selector => $(selector)).filter(Boolean);
+  function updateReadingOffset() {
+    if (readingBars.length === 3) root.style.setProperty('--reading-offset', `${readingBars.reduce((height, bar) => height + bar.getBoundingClientRect().height, 0) + 20}px`);
+  }
+  if ('ResizeObserver' in window) {
+    const readingResize = new ResizeObserver(updateReadingOffset);
+    readingBars.forEach(bar => readingResize.observe(bar));
+  }
+  addEventListener('resize', updateReadingOffset);
+  updateReadingOffset();
+
   const chapters = $$('[data-chapter]'), chapterLinks = $$('[data-chapter-link]');
   chapters.forEach(chapter => {
     const rail = $('.image-sequence', chapter), slides = $$('.plate', rail);

@@ -9,3 +9,8 @@
 @media(max-width:760px){
   .directory-card:nth-child(5){--card-index:4;--rest-offset:10px;--rest-lean:1deg}
 }
+
+/* Keep document scrolling free; only the horizontal image rails snap. */
+html:has(.project-page){scroll-snap-type:none;scroll-padding-top:var(--reading-offset,200px)}
+.project-page .chapter,.project-page .project-intro,.project-page .end-record{scroll-snap-align:none}
+.project-page .chapter{scroll-margin-top:0}
