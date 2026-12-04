@@ -47,6 +47,7 @@ About 页的联系方式、三段工作经历和获奖记录现为可选中、�
 - `assets/full` 在本地保留 PDF 导出的备用图；`assets/portfolio-slides` 是上一版低分辨率预览留存，都不进入发布包。
 - `assets/source-png` 按 PDF 页码存放新版 58 页作品集原图。第 1–3 页分别来自 `67.png`、`a02自我介绍.png`、`3146.png`；第 4–57 页来自 `001.png`–`054.png`；第 58 页沿用新版致谢页对应图。映射见 `data/source-images.json`。另保留目录页草稿 `directory-draft-a03.png`。
 - `assets/videos` 保存 01、02、05、07、09 集的 1080p 网页播放版；默认第 05 集，播放器可切换其余集。发布包只包含 `data/projects.json` 中明确列出的五条视频，原片保存在原文件夹。
+- `assets/zhejiang-series-qr.png` 是完整系列的百度网盘二维码；链接与素材路径维护在 `data/projects.json` 的 `series_share` 字段中。
 - 五条视频来自 `医保ai动画/新建文件夹`，其他成片可另通过网盘分享。
 - `assets/wechat-qr-source.png` 是你提供的微信截图；网页只用 CSS 裁切二维码区域，不改动二维码像素。
 

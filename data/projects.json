@@ -73,6 +73,10 @@
     "role": "脚本梳理 / AI 视频生成 / 剪辑",
     "card_asset": "05",
     "directory_caption": "「全民参保，浙里同行」系列 AI 短片",
+    "series_share": {
+      "url": "https://pan.baidu.com/s/1wiJlDqBqGgNrjE4uxCF_fQ?pwd=emb2",
+      "qr": "assets/zhejiang-series-qr.png"
+    },
     "videos": [
       {"episode": "01", "title": "算笔明白账", "src": "assets/videos/zhejiang-episode-01.mp4"},
       {"episode": "02", "title": "长护险", "src": "assets/videos/zhejiang-episode-02.mp4"},

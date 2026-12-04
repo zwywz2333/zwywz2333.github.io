@@ -14,6 +14,7 @@ for folder in ['data','tools','assets/source-png','assets/layers','assets/archiv
     files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
 projects = json.loads((ROOT/'data/projects.json').read_text(encoding='utf-8'))
 files.extend(ROOT/video['src'] for project in projects for video in project.get('videos', []))
+files.extend(ROOT/project['series_share']['qr'] for project in projects if project.get('series_share'))
 files.extend(ROOT/'projects'/f'{project["id"]}.html' for project in projects)
 source_images = json.loads((ROOT/'data/source-images.json').read_text(encoding='utf-8-sig'))
 files.extend(ROOT/f'assets/full/slide-{page:02d}.jpg' for page in range(1,59) if str(page) not in source_images)
