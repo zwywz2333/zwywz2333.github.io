@@ -73,6 +73,7 @@
     "role": "脚本梳理 / AI 视频生成 / 剪辑",
     "card_asset": "05",
     "directory_caption": "「全民参保，浙里同行」系列 AI 短片",
+    "video_poster": "assets/zhejiang-episode-05-poster.jpg",
     "series_share": {
       "url": "https://pan.baidu.com/s/1wiJlDqBqGgNrjE4uxCF_fQ?pwd=emb2",
       "qr": "assets/zhejiang-series-qr.png"

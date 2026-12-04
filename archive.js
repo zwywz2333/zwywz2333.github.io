@@ -9,15 +9,21 @@
   if (film) {
     const player = $('video', film);
     const caption = $('[data-film-caption]', film);
+    const title = $('[data-film-title]', film);
+    const episode = $('[data-film-episode]', film);
     $$('[data-film-choice]', film).forEach(choice => choice.addEventListener('click', event => {
       event.preventDefault();
       if (choice.getAttribute('aria-current') === 'true') return;
       player.pause();
+      player.removeAttribute('poster');
       player.src = choice.href;
       player.setAttribute('aria-label', choice.dataset.title);
       player.load();
       caption.textContent = `${choice.dataset.episode} / ${choice.dataset.title}`;
+      title.textContent = choice.dataset.title;
+      episode.textContent = `MOTION SAMPLE / EPISODE ${choice.dataset.episode}`;
       $$('[data-film-choice]', film).forEach(item => item.setAttribute('aria-current', String(item === choice)));
+      player.play().catch(() => {});
     }));
   }
   const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
