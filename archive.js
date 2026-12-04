@@ -5,6 +5,21 @@
   root.classList.add('js');
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const film = $('.feature-film');
+  if (film) {
+    const player = $('video', film);
+    const caption = $('[data-film-caption]', film);
+    $$('[data-film-choice]', film).forEach(choice => choice.addEventListener('click', event => {
+      event.preventDefault();
+      if (choice.getAttribute('aria-current') === 'true') return;
+      player.pause();
+      player.src = choice.href;
+      player.setAttribute('aria-label', choice.dataset.title);
+      player.load();
+      caption.textContent = `${choice.dataset.episode} / ${choice.dataset.title}`;
+      $$('[data-film-choice]', film).forEach(item => item.setAttribute('aria-current', String(item === choice)));
+    }));
+  }
   const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const storage = {
     get(key) { try { return sessionStorage.getItem(key); } catch { return null; } },

@@ -73,6 +73,13 @@
     "role": "脚本梳理 / AI 视频生成 / 剪辑",
     "card_asset": "05",
     "directory_caption": "「全民参保，浙里同行」系列 AI 短片",
+    "videos": [
+      {"episode": "01", "title": "算笔明白账", "src": "assets/videos/zhejiang-episode-01.mp4"},
+      {"episode": "02", "title": "长护险", "src": "assets/videos/zhejiang-episode-02.mp4"},
+      {"episode": "05", "title": "前往子女生活的城市", "src": "assets/videos/zhejiang-episode-05.mp4"},
+      {"episode": "07", "title": "长辈模式", "src": "assets/videos/zhejiang-episode-07.mp4"},
+      {"episode": "09", "title": "生育津贴", "src": "assets/videos/zhejiang-episode-09.mp4"}
+    ],
     "chapters": [
       {
         "title": "项目背景与传播挑战",
